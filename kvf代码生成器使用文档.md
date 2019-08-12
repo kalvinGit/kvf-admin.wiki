@@ -16,7 +16,45 @@
 * 如果该字段为**标识字段**，建议表字段类型使用**tinyint**类型，这样生成器会自动识别这些字段需要格式化，如果你不使用**tinyint**类型也可以，你需要格式化可使用**自定义生成**自定义选择你需要格式化的字段。注释规则：如性别（sex）字段：**性别。0：未知；1：男；2：女；** <font color=red>注意：分隔的符号都是中文的。</font>  
 
 ![配置格式化](http://cloud.kalvinbg.cn/image/kvf-gen.png)
+#### 代码配置
+搜索**ConfigConstant.java**，根据需要更改相关配置。一般不需要配置即可。
+```java
+package com.kalvin.kvf.modules.generator.constant;
 
+import lombok.Getter;
+
+/**
+ * Create by Kalvin on 2019/6/15
+ */
+public class ConfigConstant {
+
+    public final static String CODE_GEN_PATH = "D://genCode";  //  代码生成的路径目录，可根据实际情况修改，不要直接放根目录
+    public final static String CODE_FOLDER_NAME = "code";
+    public final static String CODE_ZIP_FILENAME = "code.zip";
+    public final static String PRE_TEMP_PATH = "templates/generator/vm/";   // 模板文件路径
+    public final static String BUTTON_JSON_REL_PATH = "templates/generator/defaultButtonConfig.json"; // 生成按钮配置文件相对路径
+    public final static String AUTHOR = ""; // 作者（用于代码注释。可不填）
+
+    public final static String HEAD_BUTTON_KEY = "headButtons";
+    public final static String ROW_BUTTON_KEY = "rowButtons";
+
+    /**
+     * 包信息配置
+     */
+    @Getter
+    public static class PackageConfig {
+        public final String BASE_PACKAGE = "com.kalvin.kvf";   // 项目基包路径，可根据实际情况修改
+        public final String ENTITY_PACKAGE = "entity";   // 实体类包，可根据实际情况修改
+        public final String MAPPER_PACKAGE = "mapper";   // mapper/dao类包，可根据实际情况修改
+        public final String SERVICE_PACKAGE = "service";   // 服务类接口包，可根据实际情况修改
+        public final String SERVICE_IMPL_PACKAGE = "service";   // 服务接口实现类包，可根据实际情况修改
+        public final String CONTROLLER_PACKAGE = "controller";   // 控制层类包，可根据实际情况修改
+        public final String XML_PACKAGE = "xml";   // xml路径，可根据实际情况修改
+    }
+
+}
+
+```
 ### 开始使用
 #### 快速生成
 选择生成的表格类型（可选：普通表格、树形表格）即可生成代码，生成的代码全部使用默认配置
